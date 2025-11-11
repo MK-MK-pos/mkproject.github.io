@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoProfit - Инструкция по заработку криптовалюты</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0c0c0c, #1a1a2e);
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 1rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #00ff88;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #00ff88;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .auth-btn {
+            padding: 8px 20px;
+            border: 2px solid #00ff88;
+            background: transparent;
+            color: #00ff88;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .auth-btn:hover {
+            background: #00ff88;
+            color: #000;
+        }
+
+        .auth-btn.register {
+            background: #00ff88;
+            color: #000;
+        }
+
+        .auth-btn.register:hover {
+            background: transparent;
+            color: #00ff88;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #00ff88, #00ccff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .logout-btn {
+            padding: 5px 15px;
+            background: #ff4444;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Модальные окна */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            border: 1px solid #00ff88;
+            position: relative;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            right: 15px;
+            top: 10px;
+        }
+
+        .close:hover {
+            color: #00ff88;
+        }
+
+        .modal h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #00ff88;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #ccc;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #333;
+            border-radius: 5px;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            font-size: 16px;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #00ff88;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(45deg, #00ff88, #00ccff);
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 1rem;
+            color: #ccc;
+        }
+
+        .form-footer a {
+            color: #00ff88;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .error-message {
+            color: #ff4444;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .success-message {
+            color: #00ff88;
+            text-align: center;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                       url('https://images.unsplash.com/photo-1516245834210-8e9d04e0c827?ixlib=rb-4.0.3') center/cover;
+            padding: 0 1rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #00ff88, #00ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #ccc;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #00ff88, #00ccff);
+            color: #000;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+        }
+
+        .methods {
+            padding: 5rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #00ff88;
+        }
+
+        .method-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .method-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .method-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .method-card h3 {
+            color: #00ff88;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .method-card .difficulty {
+            display: inline-block;
+            padding: 5px 10px;
+            background: #ff4444;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .method-card .difficulty.easy {
+            background: #00ff88;
+            color: #000;
+        }
+
+        .method-card .difficulty.medium {
+            background: #ffaa00;
+            color: #000;
+        }
+
+        .steps {
+            padding: 5rem 1rem;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .steps-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.6s ease;
+        }
+
+        .step.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .step-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #00ff88;
+            margin-right: 2rem;
+            min-width: 60px;
+        }
+
+        .step-content h3 {
+            color: #00ff88;
+            margin-bottom: 1rem;
+        }
+
+        .warning {
+            padding: 5rem 1rem;
+            text-align: center;
+            background: rgba(255, 0, 0, 0.1);
+            border: 1px solid #ff4444;
+        }
+
+        .warning h2 {
+            color: #ff4444;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background: #000;
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .step {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .step-number {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+
+            .auth-buttons {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo" onclick="scrollToTop()">CryptoProfit</div>
+            <div class="nav-links">
+                <a href="#methods">Способы</a>
+                <a href="#steps">Инструкция</a>
+                <a href="#warning">Важно</a>
+                <div id="authSection" class="auth-buttons">
+                    <button class="auth-btn login-btn" onclick="openModal('loginModal')">Вход</button>
+                    <button class="auth-btn register" onclick="openModal('registerModal')">Регистрация</button>
+                </div>
+                <div id="userSection" class="user-menu" style="display: none;">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <span id="userName">Пользователь</span>
+                    <button class="logout-btn" onclick="logout()">Выйти</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Модальное окно регистрации -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Регистрация</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regName">Имя</label>
+                    <input type="text" id="regName" required>
+                    <div class="error-message" id="nameError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" required>
+                    <div class="error-message" id="emailError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Пароль</label>
+                    <input type="password" id="regPassword" required minlength="6">
+                    <div class="error-message" id="passwordError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="regConfirmPassword">Подтвердите пароль</label>
+                    <input type="password" id="regConfirmPassword" required>
+                    <div class="error-message" id="confirmPasswordError"></div>
+                </div>
+                <button type="submit" class="submit-btn">Зарегистрироваться</button>
+            </form>
+            <div class="success-message" id="registerSuccess">Регистрация успешна!</div>
+            <div class="form-footer">
+                Уже есть аккаунт? <a onclick="switchToLogin()">Войти</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно входа -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Вход</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                    <div class="error-message" id="loginEmailError"></div>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Пароль</label>
+                    <input type="password" id="loginPassword" required>
+                    <div class="error-message" id="loginPasswordError"></div>
+                </div>
+                <button type="submit" class="submit-btn">Войти</button>
+            </form>
+            <div class="success-message" id="loginSuccess">Вход выполнен успешно!</div>
+            <div class="form-footer">
+                Нет аккаунта? <a onclick="switchToRegister()">Зарегистрироваться</a>
+            </div>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Заработок на Криптовалюте</h1>
+            <p>Полное руководство для начинающих. Начните зарабатывать уже сегодня!</p>
+            <div class="cta-button" onclick="openModal('registerModal')">Начать обучение</div>
+        </div>
+    </section>
+
+    <section id="methods" class="methods">
+        <h2 class="section-title">Способы заработка</h2>
+        <div class="method-grid">
+            <div class="method-card">
+                <h3>Майнинг</h3>
+                <span class="difficulty hard">СЛОЖНО</span>
+                <p>Добыча криптовалюты с помощью вычислительного оборудования. Требует значительных вложений в оборудование и электроэнергию.</p>
+            </div>
+            
+            <div class="method-card">
+                <h3>Стейкинг</h3>
+                <span class="difficulty medium">СРЕДНЯЯ</span>
+                <p>Заработок за хранение и "заморозку" криптовалюты на кошельке. Пассивный доход с минимальными усилиями.</p>
+            </div>
+            
+            <div class="method-card">
+                <h3>Трейдинг</h3>
+                <span class="difficulty hard">СЛОЖНО</span>
+                <p>Покупка и продажа криптовалют на биржах. Требует знаний анализа рынка и высокой стрессоустойчивости.</p>
+            </div>
+            
+            <div class="method-card">
+                <h3>Фарминг</h3>
+                <span class="difficulty medium">СРЕДНЯЯ</span>
+                <p>Предоставление ликвидности в DeFi-протоколах. Доходность выше, но есть риск непостоянных потерь.</p>
+            </div>
+            
+            <div class="method-card">
+                <h3>Airdrop & Баунти</h3>
+                <span class="difficulty easy">ЛЕГКО</span>
+                <p>Бесплатное получение токенов за выполнение простых заданий в социальных сетях.</p>
+            </div>
+            
+            <div class="method-card">
+                <h3>Крипто-краны</h3>
+                <span class="difficulty easy">ЛЕГКО</span>
+                <p>Микро-задания за небольшие amounts криптовалюты. Подходит для полного новичка.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="steps" class="steps">
+        <div class="steps-container">
+            <h2 class="section-title">Пошаговая инструкция</h2>
+            
+            <div class="step">
+                <div class="step-number">01</div>
+                <div class="step-content">
+                    <h3>Выбор способа заработка</h3>
+                    <p>Определитесь с подходящим для вас методом исходя из вашего бюджета, знаний и готовности к риску.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">02</div>
+                <div class="step-content">
+                    <h3>Создание кошелька</h3>
+                    <p>Установите надежный крипто-кошелек (Trust Wallet, MetaMask, Ledger). Сохраните seed-фразу в безопасном месте!</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">03</div>
+                <div class="step-content">
+                    <h3>Регистрация на бирже</h3>
+                    <p>Зарегистрируйтесь на проверенной бирже (Binance, Bybit, OKX). Пройдите верификацию для полного доступа.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">04</div>
+                <div class="step-content">
+                    <h3>Изучение основ безопасности</h3>
+                    <p>Изучите принципы безопасности: двухфакторная аутентификация, проверка адресов, работа с смарт-контрактами.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">05</div>
+                <div class="step-content">
+                    <h3>Старт с маленьких сумм</h3>
+                    <p>Начните с минимальных инвестиций. Обучайтесь на небольших суммах перед увеличением капитала.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="warning" class="warning">
+        <h2>⚠️ Важные предупреждения</h2>
+        <p>Криптовалюты - это высокорисковые активы. Никогда не инвестируйте больше, чем можете позволить себе потерять.</p>
+        <p>Остерегайтесь мошенников! Никогда не сообщайте свои приватные ключи и seed-фразы третьим лицам.</p>
+        <p>Проводите собственное исследование (DYOR) перед инвестированием в любой проект.</p>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p>© 2024 CryptoProfit. Все права защищены.</p>
+            <p>Это образовательный ресурс. Не является финансовой рекомендацией.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Система пользователей
+        let currentUser = null;
+
+        // Проверяем, есть ли сохраненный пользователь
+        function checkAuth() {
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateUI();
+            }
+        }
+
+        // Обновление интерфейса в зависимости от авторизации
+        function updateUI() {
+            const authSection = document.getElementById('authSection');
+            const userSection = document.getElementById('userSection');
+            const userName = document.getElementById('userName');
+            const userAvatar = document.getElementById('userAvatar');
+
+            if (currentUser) {
+                authSection.style.display = 'none';
+                userSection.style.display = 'flex';
+                userName.textContent = currentUser.name;
+                userAvatar.textContent = currentUser.name.charAt(0).toUpperCase();
+            } else {
+                authSection.style.display = 'flex';
+                userSection.style.display = 'none';
+            }
+        }
+
+        // Регистрация
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+
+            // Сброс ошибок
+            resetErrors();
+
+            // Валидация
+            let isValid = true;
+
+            if (name.length < 2) {
+                showError('nameError', 'Имя должно содержать минимум 2 символа');
+                isValid = false;
+            }
+
+            if (!validateEmail(email)) {
+                showError('emailError', 'Введите корректный email');
+                isValid = false;
+            }
+
+            if (password.length < 6) {
+                showError('passwordError', 'Пароль должен содержать минимум 6 символов');
+                isValid = false;
+            }
+
+            if (password !== confirmPassword) {
+                showError('confirmPasswordError', 'Пароли не совпадают');
+                isValid = false;
+            }
+
+            if (isValid) {
+                // Проверяем, нет ли уже пользователя с таким email
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                const existingUser = users.find(user => user.email === email);
+                
+                if (existingUser) {
+                    showError('emailError', 'Пользователь с таким email уже существует');
+                    return;
+                }
+
+                // Регистрируем пользователя
+                const newUser = {
+                    id: Date.now(),
+                    name: name,
+                    email: email,
+                    password: password, // В реальном приложении пароль должен хэшироваться!
+                    registrationDate: new Date().toISOString()
+                };
+
+                users.push(newUser);
+                localStorage.setItem('users', JSON.stringify(users));
+
+                // Показываем успех
+                document.getElementById('registerSuccess').style.display = 'block';
+                
+                // Автоматически входим после регистрации
+                setTimeout(() => {
+                    currentUser = newUser;
+                    localStorage.setItem('currentUser', JSON.stringify(newUser));
+                    updateUI();
+                    closeModal('registerModal');
+                    document.getElementById('registerSuccess').style.display = 'none';
+                    resetForm('registerForm');
+                }, 1500);
+            }
+        });
+
+        // Вход
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            resetErrors();
+
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (user) {
+                document.getElementById('loginSuccess').style.display = 'block';
+                
+                setTimeout(() => {
+                    currentUser = user;
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+                    updateUI();
+                    closeModal('loginModal');
+                    document.getElementById('loginSuccess').style.display = 'none';
+                    resetForm('loginForm');
+                }, 1500);
+            } else {
+                showError('loginPasswordError', 'Неверный email или пароль');
+            }
+        });
+
+        // Выход
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            updateUI();
+        }
+
+        // Вспомогательные функции
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function showError(elementId, message) {
+            const element = document.getElementById(elementId);
+            element.textContent = message;
+            element.style.display = 'block';
+        }
+
+        function resetErrors() {
+            document.querySelectorAll('.error-message').forEach(el => {
+                el.style.display = 'none';
+                el.textContent = '';
+            });
+        }
+
+        function resetForm(formId) {
+            document.getElementById(formId).reset();
+        }
+
+        // Управление модальными окнами
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            resetErrors();
+            document.querySelectorAll('.success-message').forEach(el => {
+                el.style.display = 'none';
+            });
+        }
+
+        function switchToLogin() {
+            closeModal('registerModal');
+            openModal('loginModal');
+        }
+
+        function switchToRegister() {
+            closeModal('loginModal');
+            openModal('registerModal');
+        }
+
+        function scrollToTop() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Закрытие модального окна при клике вне его
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                resetErrors();
+                document.querySelectorAll('.success-message').forEach(el => {
+                    el.style.display = 'none';
+                });
+            }
+        }
+
+        // Анимация появления шагов при скролле
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.step').forEach(step => {
+            observer.observe(step);
+        });
+
+        // Плавная прокрутка для навигации
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+        });
+    </script>
+</body>
+</html>
